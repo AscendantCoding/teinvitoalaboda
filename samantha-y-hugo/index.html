@@ -113,6 +113,37 @@
 .qr-img svg{display:block;width:100%;height:100%}
 .gracias .qr-nota{margin-top:12px;font:400 13.5px/1.5 'Jost',sans-serif;font-style:normal;color:var(--gris)}
 .opcion .nota-datos{margin-top:6px}
+.qr-quien{margin:0 0 14px}
+.qr-quien b{display:block;font:400 22px/1.2 'Prata',serif;color:var(--tinta);overflow-wrap:anywhere}
+.qr-quien span{display:block;margin-top:5px;font:500 12px/1.4 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--azul)}
+.con-entrada body{overflow:hidden}
+.entrada{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--noche);outline:0}
+.entrada-in{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:max(28px,env(safe-area-inset-top,0px)) 16px max(28px,env(safe-area-inset-bottom,0px))}
+.boleto{position:relative;width:min(100%,380px);padding:50px 26px 26px;background:var(--papel);border-radius:190px 190px 24px 24px / 86px 86px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.boleto .ini{font:400 28px/1 'Prata',serif;color:var(--tinta);letter-spacing:.06em}
+.boleto .ini em{font:italic 500 27px/1 'Cormorant Garamond',serif;color:var(--azul);margin:0 5px}
+.boleto>.kick{margin-top:16px}
+.e-nombre{margin-top:14px;font:400 clamp(26px,7.4vw,34px)/1.15 'Prata',serif;color:var(--tinta);overflow-wrap:anywhere}
+.e-cuenta{margin-top:20px}
+.e-num{display:block;font:400 84px/1 'Prata',serif;color:var(--tinta)}
+.e-lbl{display:block;margin-top:8px;font:500 13px/1.3 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--azul)}
+.e-estado{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 18px;border-radius:999px;background:var(--arena);font:500 14px/1.3 'Jost',sans-serif;color:var(--tinta)}
+.entrada[data-estado="si"] .e-estado{background:var(--tinta);color:var(--papel)}
+.entrada[data-estado="si"] .e-estado::before{content:"";width:12px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+.entrada[data-estado="no"] .e-estado,.entrada[data-estado="error"] .e-estado{background:#F3E6E2;color:#8A3F30}
+.entrada[data-estado="cargando"] .e-estado{background:none;padding:0;font-style:italic;font-weight:400;color:var(--gris)}
+.e-nota{max-width:300px;margin:12px auto 0;font:400 15px/1.5 'Jost',sans-serif;color:var(--gris)}
+.boleto [data-e-reintentar]{margin-top:16px}
+.e-pie{position:relative;margin:30px -26px 0;padding:24px 26px 0;border-top:2px dashed var(--linea)}
+.e-pie::before,.e-pie::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--noche)}
+.e-pie::before{left:-12px}
+.e-pie::after{right:-12px}
+.e-pie p:first-child{font:400 19px/1.2 'Prata',serif;color:var(--tinta)}
+.e-pie p:first-child em{font:italic 500 20px/1 'Cormorant Garamond',serif;color:var(--azul);margin:0 3px}
+.e-pie .kick{margin-top:8px}
+.e-pie .kick::before,.e-pie .kick::after{display:none}
+.entrada .e-ver{background:transparent;border-color:rgba(242,240,235,.45);color:var(--piedra)}
+.entrada .e-ver:hover{border-color:var(--piedra)}
 </style>
 <style>
 
@@ -770,6 +801,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .then(r => r.json()).finally(() => clearTimeout(t));
   };
   let aviso = null, avisoTxt = null, btnReintentar = null, errEnvio = null, qr = null, btnEnviar = null, txtEnviar = '';
+  let entrada = null, entradaCerrada = false;
   if (HOJA && form) {
     aviso = document.createElement('div');
     aviso.className = 'aviso';
@@ -790,8 +822,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     qr = document.createElement('div');
     qr.className = 'qr';
     qr.hidden = true;
-    qr.innerHTML = '<span class="lbl">Tu pase de entrada</span><div class="qr-img" role="img" aria-label="Código QR de tu pase"></div><p class="qr-nota">Guárdalo con una captura de pantalla para presentarlo al llegar.</p>';
+    qr.innerHTML = '<span class="lbl">Tu pase de entrada</span><p class="qr-quien"><b data-qr-nombre></b><span data-qr-cuenta></span></p><div class="qr-img" role="img" aria-label="Código QR de tu pase"></div><p class="qr-nota">Guárdalo con una captura de pantalla para presentarlo al llegar.</p>';
     $('[data-cambiar]', form).before(qr);
+    
+    entrada = document.createElement('div');
+    entrada.className = 'entrada';
+    entrada.hidden = true;
+    entrada.tabIndex = -1;
+    entrada.setAttribute('role', 'dialog');
+    entrada.setAttribute('aria-modal', 'true');
+    entrada.setAttribute('aria-label', 'Pase de entrada');
+    entrada.innerHTML = '<div class="entrada-in"><div class="boleto">'
+      + '<p class="ini" aria-hidden="true">S<em>&amp;</em>H</p><p class="kick">Pase de entrada</p>'
+      + '<p class="e-nombre" data-e-nombre></p>'
+      + '<p class="e-cuenta" data-e-cuenta><span class="e-num" data-e-num></span><span class="e-lbl" data-e-lbl></span></p>'
+      + '<p class="e-estado" data-e-estado role="status"></p><p class="e-nota" data-e-nota></p>'
+      + '<button type="button" class="pill" data-e-reintentar hidden>Intentar de nuevo</button>'
+      + '<div class="e-pie"><p>Samantha <em>&amp;</em> Hugo</p><p class="kick">13 · 03 · 27 · Lagos de Moreno</p></div>'
+      + '</div><button type="button" class="pill e-ver" data-e-ver>Ver la invitación</button></div>';
+    document.body.appendChild(entrada);
+    $('[data-e-reintentar]', entrada).addEventListener('click', () => cargaHoja());
+    $('[data-e-ver]', entrada).addEventListener('click', () => { entradaCerrada = true; pinta(); window.scrollTo(0, 0); });
   }
   
   const pintaDatos = () => {
@@ -820,8 +871,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   };
   
+  const pers = n => n + (n === 1 ? ' persona' : ' personas');
   const pintaQR = ver => {
     if (!qr) return;
+    $('[data-qr-nombre]', qr).textContent = hoja.inv ? hoja.inv.nombre : '';
+    $('[data-qr-cuenta]', qr).textContent = pers(st.lugares);
     const url = location.origin + location.pathname + '#k=' + hoja.k + '&pase';
     if (ver && typeof qrcode === 'function') {
       if (qr.dataset.url !== url) {
@@ -851,17 +905,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         : `Gracias por avisarnos. ${uno ? 'Te' : 'Los'} vamos a extrañar.`;
     }
     pintaQR(listo && st.enviado && st.va);
+    pintaEntrada(p);
   };
-  const irAConfirmar = () => {
-    const c = document.getElementById('confirmar');
-    if (!c) return;
-    c.scrollIntoView({ block: 'start' });
-    setTimeout(() => c.scrollIntoView({ block: 'start' }), 500);
+  const pintaEntrada = p => {
+    if (!entrada) return;
+    const h = leeHash();
+    const ver = !!(h && h.pase) && !entradaCerrada;
+    const antes = !entrada.hidden;
+    entrada.hidden = !ver;
+    document.documentElement.classList.toggle('con-entrada', ver);
+    if (!ver) return;
+    const listo = hoja.estado === 'listo' && !!p;
+    const red = hoja.estado === 'red';
+    const estado = listo ? (!st.enviado ? 'pendiente' : st.va ? 'si' : 'no') : hoja.estado === 'cargando' ? 'cargando' : 'error';
+    entrada.dataset.estado = estado;
+    const e = k => $('[data-e-' + k + ']', entrada);
+    e('nombre').textContent = listo ? p.nombre : '';
+    e('nombre').hidden = !listo;
+    e('cuenta').hidden = estado !== 'si';
+    e('num').textContent = estado === 'si' ? String(st.lugares) : '';
+    e('lbl').textContent = st.lugares === 1 ? 'persona' : 'personas';
+    e('estado').textContent = {
+      si: 'Asistencia confirmada', no: 'No asistirá', pendiente: 'Sin confirmar', cargando: 'Buscando el pase…',
+      error: red ? 'No pudimos cargar el pase' : 'No encontramos este pase'
+    }[estado];
+    const nota = estado === 'si' ? (p.lugares > st.lugares ? `Confirmaron ${st.lugares} de los ${p.lugares} lugares de su pase.` : '')
+      : estado === 'no' ? 'Avisó que no podrá acompañarnos.'
+      : estado === 'pendiente' ? `Pase para ${lug(p.lugares)}. Todavía no confirma su asistencia.`
+      : estado === 'error' ? (red ? 'Revisa la conexión e inténtalo de nuevo.' : 'Revisa que el código esté completo.') : '';
+    e('nota').textContent = nota;
+    e('nota').hidden = !nota;
+    e('reintentar').hidden = !red;
+    e('ver').hidden = estado === 'cargando';
+    if (!antes) entrada.focus({ preventScroll: true });
   };
   let pide = 0;
   const cargaHoja = () => {
     const h = leeHash();
     const n = ++pide;
+    entradaCerrada = false;
     hoja.k = h ? h.k : '';
     hoja.inv = null;
     hoja.datos = null;
@@ -889,7 +971,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           st.lugares = st.va ? Math.min(lugares, Math.max(1, Math.floor(Number(r.personas)) || 1)) : lugares;
         } else st.lugares = lugares;
         pinta();
-        if (h.pase) irAConfirmar();
       })
       .catch(() => { if (n === pide) { hoja.estado = 'red'; pinta(); } });
   };
