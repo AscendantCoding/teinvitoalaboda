@@ -939,6 +939,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     e('ver').hidden = estado === 'cargando';
     if (!antes) entrada.focus({ preventScroll: true });
   };
+  
+  const yaContada = k => { try { return sessionStorage.getItem('visita:' + k) === '1'; } catch (e) { return false; } };
+  const marcaContada = k => { try { sessionStorage.setItem('visita:' + k, '1'); } catch (e) { } };
   let pide = 0;
   const cargaHoja = () => {
     const h = leeHash();
@@ -952,9 +955,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (errEnvio) errEnvio.hidden = true;
     pinta();
     if (!h) return;
-    conTiempo(HOJA + '?k=' + encodeURIComponent(h.k), { method: 'GET' })
+    const visita = !h.pase && !yaContada(h.k);
+    conTiempo(HOJA + '?k=' + encodeURIComponent(h.k) + (visita ? '&v=1' : ''), { method: 'GET' })
       .then(d => {
         if (n !== pide) return;
+        if (d && d.ok && visita) marcaContada(h.k);
         if (!d || !d.ok) {
           hoja.estado = d && (d.error === 'no-encontrado' || d.error === 'codigo') ? 'no-encontrado' : 'red';
           pinta();
