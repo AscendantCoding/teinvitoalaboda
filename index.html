@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fuentes/italiana.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=9afcbf01">
+<link rel="stylesheet" href="estilos.css?v=1a2c7225">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "teinvitoalaboda.de", "url": "https://teinvitoalaboda.de/", "description": "Invitaciones de boda digitales diseñadas a la medida.", "image": "https://teinvitoalaboda.de/og.jpg", "logo": "https://teinvitoalaboda.de/icon-512.png", "telephone": "+52 449 365 2211", "email": "teinvitoalabodade@gmail.com", "areaServed": {"@type": "Country", "name": "México"}, "address": {"@type": "PostalAddress", "addressLocality": "Aguascalientes", "addressRegion": "Ags.", "addressCountry": "MX"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "teinvitoalaboda.de", "url": "https://teinvitoalaboda.de/"}</script>
 </head>
@@ -83,7 +83,7 @@
       <div class="after"><a class="btn btn-g" href="https://wa.me/524493652211?text=Hola%2C%20quiero%20cotizar%20mi%20invitaci%C3%B3n%20de%20boda.%20Mi%20boda%20es%20el%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Cotiza la tuya</a><p>50% de anticipo para empezar y 50% al entregar. Entrega en 5 días hábiles.</p></div>
     </div>
     <figure class="ej" data-px>
-      <div class="phone"><img src="img/celosia-confirma.webp" alt="Confirmación de asistencia en una invitación de ejemplo con diseño Celosía" width="640" height="1385" loading="lazy" decoding="async"></div>
+      <div class="phone live" data-live="ejemplos/celosia/" data-at="confirma"><div class="scr"><img src="img/celosia-confirma.webp" alt="Confirmación de asistencia en una invitación de ejemplo con diseño Celosía" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/celosia/" data-visor="celosia"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
       <figcaption><a href="ejemplos/celosia/" data-visor="celosia">Invitación de ejemplo</a></figcaption>
     </figure>
   </div>
@@ -103,7 +103,7 @@
           <li>Confirmación en línea</li><li>Reporte de invitados</li><li>Pases personalizados</li>
         </ul>
       </div>
-      <div class="phone"><img src="img/riviera-cuenta.webp" alt="Cuenta regresiva e itinerario de una invitación de ejemplo" width="640" height="1385" loading="lazy" decoding="async"></div>
+      <div class="phone live" data-live="ejemplos/riviera/" data-at="cuenta"><div class="scr"><img src="img/riviera-cuenta.webp" alt="Cuenta regresiva e itinerario de una invitación de ejemplo" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/riviera/" data-visor="riviera"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
       <p class="rep"><b>Tu reporte de invitados, como prefieras:</b> en una hoja de cálculo o en un panel privado dentro de tu invitación que solo tú y tu pareja pueden abrir. Ahí ven quién confirmó y cuántos lugares ocupa cada quien.</p>
     </div>
   </div>
@@ -247,6 +247,31 @@
     if (history.state && history.state.visor) muestra(m[1]);
     else { history.replaceState(null, '', location.pathname + location.search + '#disenos'); const ds = document.getElementById('disenos'); if (ds) ds.scrollIntoView({behavior: 'instant'}); abre(m[1]); }
   }
+})();
+</script>
+<script>
+(()=>{
+  const cels = document.querySelectorAll('.phone.live'); if (!cels.length) return;
+  const ajusta = el => { const scr = el.querySelector('.scr'); scr.style.setProperty('--k', (scr.clientWidth / 390).toFixed(4)); };
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => ajusta(e.target.closest('.phone')))) : null;
+  const monta = el => {
+    if (el.dataset.ok) return; el.dataset.ok = '1';
+    const f = document.createElement('iframe');
+    f.title = 'Invitación de ejemplo'; f.src = el.dataset.live;
+    f.addEventListener('load', () => {
+      let w; try { w = f.contentWindow; w.document; } catch (e) { f.classList.add('ok'); return; }
+      const ve = () => { const t = w.document.getElementById(el.dataset.at); if (t) w.scrollTo(0, t.getBoundingClientRect().top + w.scrollY); };
+      ve(); f.classList.add('ok'); el.classList.add('on');
+      if (w.document.fonts) w.document.fonts.ready.then(ve);
+      const tip = el.querySelector('.live-tip'); let y0 = null;
+      w.addEventListener('scroll', () => { if (y0 === null) y0 = w.scrollY; else if (Math.abs(w.scrollY - y0) > 60) tip.classList.add('fuera'); }, {passive: true});
+    }, {once: true});
+    el.querySelector('img').after(f);
+    ajusta(el); if (ro) ro.observe(el.querySelector('.scr'));
+  };
+  if (!('IntersectionObserver' in window)) { cels.forEach(monta); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { monta(e.target); io.unobserve(e.target); } }), {rootMargin: '600px 0px'});
+  cels.forEach(el => io.observe(el));
 })();
 </script>
 </body>

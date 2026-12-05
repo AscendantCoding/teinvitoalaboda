@@ -289,3 +289,16 @@ html{scrollbar-gutter:stable}html.v-open{overflow:hidden;background:#4E4441}
   .v-ej{display:none}
 }
 @media(prefers-reduced-motion:reduce){.visor{animation:none}}
+
+/* celulares con la invitación de verdad (Paquetes y ¿Qué obtienes?) */
+.phone .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.12);overflow:hidden;isolation:isolate}
+.phone .scr img{border-radius:0}
+.phone .scr iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(var(--k,.6));opacity:0;transition:opacity .4s}
+.phone .scr iframe.ok{opacity:1}
+.live-tap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.live-tap span,.live-tip{font:600 10px/1 'Montserrat',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#FBF7F0;background:rgba(31,21,20,.8);padding:9px 14px;border-radius:99px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);white-space:nowrap}
+.live-tip{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity .4s}
+.phone.live.on .live-tip{opacity:1}
+.phone.live.on .live-tip.fuera{opacity:0}
+@media(hover:hover) and (pointer:fine){.live-tap{display:none}}
+@media(hover:none),(pointer:coarse){.live-tip{display:none}.phone .scr iframe{pointer-events:none}}
