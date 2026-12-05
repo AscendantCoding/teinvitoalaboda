@@ -237,16 +237,18 @@ mark.ph{background:#F3D9A8;color:var(--ink);padding:0 4px;border-radius:3px}
 
 /* paralaje: --p lo pone el script de index.html; --amp baja el movimiento en pantallas chicas */
 :root{--amp:1}
-@media(max-width:820px){:root{--amp:.55}}
+@media(max-width:820px){:root{--amp:.7}}
 @media(prefers-reduced-motion:no-preference){
-  .banner .p1{translate:0 calc(var(--p,0)*var(--amp)*70px)}
-  .banner .p2{translate:0 calc(var(--p,0)*var(--amp)*26px)}
-  .banner .p3{translate:0 calc(var(--p,0)*var(--amp)*95px)}
-  .ej .phone{translate:0 calc(var(--p,0)*var(--amp)*46px)}
-  .ej::before{translate:0 calc(var(--p,0)*var(--amp)*-40px)}
-  .ej::after{translate:0 calc(var(--p,0)*var(--amp)*-18px)}
-  .box .phone{translate:0 calc(var(--p,0)*var(--amp)*22px)}
-  .styles .style:nth-child(even){translate:0 calc(var(--p,0)*var(--amp)*48px)}
-  .end::before{translate:0 calc(var(--p,0)*var(--amp)*-70px)}
+  .banner .wrap>div:first-child{translate:0 calc(var(--p,0)*var(--amp)*-36px)}
+  .banner .p1{translate:0 calc(var(--p,0)*var(--amp)*140px)}
+  .banner .p2{translate:0 calc(var(--p,0)*var(--amp)*55px)}
+  .banner .p3{translate:0 calc(var(--p,0)*var(--amp)*185px)}
+  .ej .phone{translate:0 calc(var(--p,0)*var(--amp)*95px)}
+  .ej::before{translate:0 calc(var(--p,0)*var(--amp)*-85px)}
+  .ej::after{translate:0 calc(var(--p,0)*var(--amp)*-40px)}
+  .box .phone{translate:0 calc(var(--p,0)*var(--amp)*42px)}
+  .styles .style:nth-child(even){translate:0 calc(var(--p,0)*var(--amp)*85px)}
+  .styles .style:nth-child(odd){translate:0 calc(var(--p,0)*var(--amp)*-20px)}
+  .end::before{translate:0 calc(var(--p,0)*var(--amp)*-150px)}
 }
-@media(max-width:560px){.styles .style:nth-child(even){translate:none}}
+@media(max-width:560px){.styles .style:nth-child(n){translate:none}}
