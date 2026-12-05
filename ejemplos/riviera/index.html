@@ -740,5 +740,53 @@ if (/[?&]directo\b/.test(location.search)) { const sb = document.getElementById(
   }, true));
 })();
 </script>
+<script>
+(() => {
+  const SEL = 'h1, h2, h3, .env-card-t, .s, .firma';
+  const base = new WeakMap();
+  const area = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e);
+    return { l: r.left + parseFloat(c.borderLeftWidth) + parseFloat(c.paddingLeft), r: r.right - parseFloat(c.borderRightWidth) - parseFloat(c.paddingRight) }; };
+  // espacio seguro: la caja del texto y la del marco más cercano (el primer contenedor con margen interior o borde)
+  const caja = el => {
+    let a = el.clientWidth ? area(el) : { l: -1e9, r: 1e9 };
+    for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) {
+      const c = getComputedStyle(x);
+      if (parseFloat(c.paddingLeft) || parseFloat(c.borderLeftWidth)) { const b = area(x); a = { l: Math.max(a.l, b.l), r: Math.min(a.r, b.r) }; break; }
+    }
+    return a;
+  };
+  const texto = el => {
+    let l = 1e9, r = -1e9; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), g = document.createRange();
+    while (w.nextNode()) { if (!w.currentNode.textContent.trim()) continue; g.selectNodeContents(w.currentNode); for (const q of g.getClientRects()) { l = Math.min(l, q.left); r = Math.max(r, q.right); } }
+    return { l, r };
+  };
+  const ajusta = el => {
+    const ns = [el, ...el.querySelectorAll('*')];
+    ns.forEach(n => { if (!base.has(n)) base.set(n, n.style.fontSize); n.style.fontSize = base.get(n); });
+    el.style.overflowWrap = '';
+    if (!el.getClientRects().length) return;
+    const cabe = () => { const a = caja(el), t = texto(el); return t.l >= a.l - 1 && t.r <= a.r + 1; };
+    if (cabe()) return;
+    const fs = ns.map(n => parseFloat(getComputedStyle(n).fontSize));
+    const pon = k => ns.forEach((n, i) => { n.style.fontSize = (fs[i] * k).toFixed(2) + 'px'; });
+    let lo = .55, hi = 1;
+    for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; pon(m); if (cabe()) lo = m; else hi = m; }
+    pon(lo);
+    if (!cabe()) el.style.overflowWrap = 'anywhere';
+  };
+  const todos = () => document.querySelectorAll(SEL).forEach(ajusta);
+  // se vuelve a medir si cambia el ancho (girar el celular, abrir el sobre)
+  const ancho = new WeakMap();
+  const ro = new ResizeObserver(es => es.forEach(e => {
+    const w = Math.round(e.contentRect.width);
+    if (ancho.get(e.target) === w) return;
+    ancho.set(e.target, w);
+    [...e.target.children].filter(el => el.matches(SEL)).forEach(ajusta);
+  }));
+  const padres = new Set([...document.querySelectorAll(SEL)].map(el => el.parentElement));
+  padres.forEach(p => ro.observe(p));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(todos);
+})();
+</script>
 </body>
 </html>
