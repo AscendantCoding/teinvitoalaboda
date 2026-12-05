@@ -50,7 +50,7 @@
 </header>
 
 <main id="contenido">
-<section class="banner" aria-labelledby="t-banner">
+<section class="banner" data-px aria-labelledby="t-banner">
   <div class="wrap">
     <div>
       <p class="kick">Directo a su celular</p>
@@ -81,7 +81,7 @@
       </div>
       <div class="after"><a class="btn btn-g" href="https://wa.me/524493652211?text=Hola%2C%20quiero%20cotizar%20mi%20invitaci%C3%B3n%20de%20boda.%20Mi%20boda%20es%20el%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Cotiza la tuya</a><p>50% de anticipo para empezar y 50% al entregar. Entrega en 5 días hábiles.</p></div>
     </div>
-    <figure class="ej">
+    <figure class="ej" data-px>
       <div class="phone"><img src="img/riviera.webp" alt="Invitación de ejemplo con diseño Riviera" width="640" height="1385" loading="lazy" decoding="async"></div>
       <figcaption><a href="ejemplos/riviera/" target="_blank" rel="noopener">Invitación de ejemplo</a></figcaption>
     </figure>
@@ -90,7 +90,7 @@
 
 <section class="band alt" id="que-obtienes" aria-labelledby="t-obtienes">
   <div class="wrap">
-    <div class="box">
+    <div class="box" data-px>
       <div>
         <p class="kick">Lo que incluye</p>
         <h2 class="t2" id="t-obtienes">¿Qué obtienes <em>con tu compra?</em></h2>
@@ -112,7 +112,7 @@
   <div class="wrap">
     <div class="head"><div><p class="kick">Diseños</p><h2 class="t2" id="t-disenos">Inspírate con <em>estos diseños</em></h2></div>
       <p>Son ejemplos, no plantillas: diseño tu invitación desde cero con tus colores, tus fotos y tu tipo de fiesta.</p></div>
-    <div class="styles">
+    <div class="styles" data-px>
       <a class="style" href="ejemplos/riviera/" target="_blank" rel="noopener"><div class="phone"><img src="img/riviera.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Riviera</h3><p>Tu foto a pantalla completa y letra caligráfica.</p><span class="tag">Elegante</span><span class="see">Ver ejemplo</span></a>
       <a class="style" href="ejemplos/celosia/" target="_blank" rel="noopener"><div class="phone"><img src="img/celosia.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Celosía</h3><p>Enrejado de hacienda y marcos dobles.</p><span class="tag">De día</span><span class="see">Ver ejemplo</span></a>
       <a class="style" href="ejemplos/postal/" target="_blank" rel="noopener"><div class="phone"><img src="img/postal.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Postal</h3><p>Tarjetas y postales sobre una mesa azul.</p><span class="tag">De noche</span><span class="see">Ver ejemplo</span></a>
@@ -147,7 +147,7 @@
   </div>
 </section>
 
-<section class="band end" id="contacto" aria-labelledby="t-contacto">
+<section class="band end" data-px id="contacto" aria-labelledby="t-contacto">
   <div class="wrap in">
     <p class="kick">Aparta tu fecha</p>
     <h2 id="t-contacto">¿Cuándo es <em>tu boda</em>?</h2>
@@ -171,5 +171,21 @@
     </div>
   </div>
 </footer>
+<script>
+/* Paralaje: cada [data-px] recibe --p, de 1 (entrando por abajo) a -1 (saliendo por arriba). El CSS decide cuánto se mueve cada cosa. */
+(()=>{
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const vis = new Set(); let pend = false;
+  const upd = () => { pend = false; const vh = innerHeight;
+    vis.forEach(el => { const r = el.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      el.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3)); }); };
+  const pide = () => { if (!pend) { pend = true; requestAnimationFrame(upd); } };
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); pide(); }, { rootMargin: '120px 0px' });
+  document.querySelectorAll('[data-px]').forEach(el => io.observe(el));
+  addEventListener('scroll', pide, { passive: true });
+  addEventListener('resize', pide);
+})();
+</script>
 </body>
 </html>
