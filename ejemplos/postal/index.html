@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.aviso-rsvp{margin:16px auto 0;max-width:34ch;font-size:11.5px;line-height:1.5;text-align:center;opacity:.72}.aviso-rsvp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style><meta name="robots" content="noindex"><title>Postal · Valeria &amp; Diego</title><link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+</head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Piezas compartidas: sobre, botón de música y confirmación. Cada página define las variables de color. */
+.sobre{display:none}
+.con-sobre body{overflow:hidden}
+.con-sobre .sobre,.sobre.fuera{display:grid}
+.sobre[hidden]{display:none}
+.sobre{position:fixed;inset:0;z-index:50;place-items:center;background:var(--env-bg);padding:max(24px,env(safe-area-inset-top,0px)) 16px max(24px,env(safe-area-inset-bottom,0px));transition:opacity .8s ease,visibility .8s ease;text-align:center}
+.sobre.fuera{opacity:0;visibility:hidden}
+.sobre-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.sobre-para{margin:0;font:400 12px/1.4 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--env-ink)}
+.sobre-para b{display:block;margin-top:6px;font:italic 500 26px/1.2 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none}
+.sobre-tip{margin:0;font:400 12px/1.4 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--env-ink);opacity:.85;animation:latido 2.4s ease-in-out infinite}
+.env{position:relative;display:block;width:min(320px,80vw);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:1000px;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:2px solid var(--env-ink);outline-offset:8px}
+.env>span{position:absolute;display:block}
+.env-back{inset:0;background:var(--env-in);border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.28)}
+.env-card{left:7%;right:7%;top:9%;bottom:8%;z-index:2;background:#FBF8F3;border:1px solid rgba(42,59,39,.18);display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform 1s .45s cubic-bezier(.2,.75,.2,1)}
+.env-card-t{font:400 clamp(26px,8vw,36px)/1 'Pinyon Script',cursive;color:var(--env-card-ink)}
+.env-card-d{font:500 14px/1 'Bodoni Moda',serif;letter-spacing:.22em;color:var(--env-card-ink);margin-top:6px}
+.env-front{inset:0;z-index:3;background:var(--env-paper);border-radius:4px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-front::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.08));clip-path:inherit}
+.env-flap{left:0;right:0;top:0;height:60%;z-index:4;background:var(--env-flap);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .65s ease,z-index 0s .3s}
+.env-seal{left:50%;top:60%;z-index:5;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--env-seal);color:var(--env-seal-ink);display:grid!important;place-items:center;font:italic 500 19px/1 'Cormorant Garamond',serif;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 3px rgba(255,255,255,.18);transition:opacity .3s,transform .3s}
+.abierto .env-seal{opacity:0;transform:scale(.6)}
+.abierto .env-flap{transform:rotateX(180deg);z-index:1}
+.abierto .env-card{transform:translateY(-58%)}
+.abierto .sobre-tip{visibility:hidden}
+@keyframes latido{50%{opacity:.45}}
+.musica{position:fixed;z-index:40;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:1px solid var(--mus-line);background:var(--mus-bg);color:var(--mus-fg);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.musica[hidden]{display:none}
+.musica svg{width:22px;height:22px}
+.musica .off{display:none}
+.musica:not(.sonando) .on{display:none}
+.musica:not(.sonando) .off{display:block}
+.musica.sonando::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--mus-bg);animation:onda 2s ease-out infinite}
+@keyframes onda{from{opacity:.8;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+.rs-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rs-pills button,.rs-step button{cursor:pointer;font:400 14px/1 'Jost',sans-serif}
+.rs-step{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rs-step button{width:46px;height:46px;border-radius:50%;font-size:22px}
+.rs-step button:disabled{opacity:.35;cursor:default}
+.rs-num{font:500 30px/1 'Cormorant Garamond',serif;min-width:26px;text-align:center}
+.rs-campo{width:100%;height:48px;padding:0 14px;font:400 16px 'Jost',sans-serif;border-radius:0}
+@media (prefers-reduced-motion:reduce){.env-card,.env-flap,.env-seal,.sobre{transition:none}.sobre-tip,.musica.sonando::after{animation:none}}
+</style>
+<style>
+/* VOICE occasion: boda elegante, de noche
+   IDEA un juego de tarjetas y postales sobre una mesa azul: save the date, fecha en grande, postales de cada lugar
+   PICTURE tarjeta azul polvo con marco doble blanco junto a su foto con la fecha 24 / 04 / 27 en números grandes
+   COLOUR mesa azul pizarra #5F7885; tarjetas azul polvo #A9C1CC, bruma #F2F7FA y crema #FBF8F3; azul #55738D y hondo #3E5A6E;
+          piedra #CBC8C4 en renglones y salvia #5E6D4B solo en etiquetas chicas
+   TYPE Pinyon Script para nombres, Bodoni Moda para números grandes, Cormorant Garamond itálica para títulos, Jost en etiquetas
+   LAYOUT tarjetas con sombra, una tras otra en celular y de dos en dos en compu */
+:root{color-scheme:light;--mesa:#5F7885;--polvo:#A9C1CC;--bruma:#F2F7FA;--crema:#FBF8F3;--azul:#55738D;--hondo:#3E5A6E;--tinta:#2C3F4E;--gris:#5C6B76;--piedra:#CBC8C4;--salvia:#5E6D4B;
+--env-bg:#5F7885;--env-paper:#FBF8F3;--env-in:#A9C1CC;--env-flap:#EDE8DF;--env-seal:#3E5A6E;--env-seal-ink:#FBF8F3;--env-ink:#FBF8F3;--env-card-ink:#3E5A6E;--mus-bg:#A9C1CC;--mus-fg:#2C3F4E;--mus-line:#FBF8F3}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--mesa)}
+body{margin:0;background:var(--mesa);color:var(--crema);font:19px/1.5 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%}
+p{margin:0}
+a{color:inherit}
+.sec{padding-block:clamp(20px,3.4vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sec.primera{padding-top:clamp(28px,6vw,72px)}
+.sec.ultima{padding-bottom:clamp(64px,9vw,110px)}
+.sec.aire{padding-top:clamp(44px,7vw,80px)}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.ancho{max-width:1040px}
+.centro{text-align:center}
+.card{position:relative;box-shadow:0 22px 46px rgba(18,31,42,.34),0 2px 6px rgba(18,31,42,.16)}
+.crema{background:var(--crema);color:var(--tinta)}
+.polvo{background:var(--polvo);color:var(--tinta)}
+.doble::before,.doble::after{content:"";position:absolute;z-index:0;pointer-events:none;border:2px solid #fff}
+.doble::before{inset:14px}
+.doble::after{inset:21px;border-width:1px}
+.doble.az::before,.doble.az::after{border-color:var(--azul)}
+.doble>*{position:relative;z-index:1}
+.kick{font:400 12px/1.5 'Jost',sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.tit{margin:0 0 clamp(18px,3vw,26px);font:italic 500 clamp(40px,8vw,56px)/1.1 'Cormorant Garamond',serif;color:var(--crema);text-align:center}
+.s{margin:0;font:400 clamp(44px,10vw,58px)/1.1 'Pinyon Script',cursive;color:var(--azul)}
+.s.blanca{color:#fff;text-shadow:0 1px 3px rgba(44,63,78,.3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;font:400 12px/1 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--hondo);background:var(--hondo);color:#fff}
+.btn:hover{background:var(--tinta);border-color:var(--tinta)}
+.btn.lin{background:transparent;color:var(--hondo)}
+.btn.lin:hover{background:var(--hondo);color:#fff}
+.btn svg{width:15px;height:15px}
+.rama{width:60px;height:16px;color:var(--salvia);display:block;margin:18px auto}
+/* portada: tarjeta save the date + foto con la fecha */
+.portada{display:grid;gap:clamp(20px,3vw,32px)}
+.std{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/5;padding:48px 36px}
+.std h1{margin:14px 0 16px;display:flex;flex-direction:column;align-items:center;font:400 clamp(64px,19vw,100px)/.94 'Pinyon Script',cursive;color:#fff;text-shadow:0 1px 3px rgba(44,63,78,.3)}
+.std h1 em{font:italic 400 .4em/1.35 'Cormorant Garamond',serif}
+.std .lugar{margin-top:6px;font-style:italic;font-size:19px}
+.foto-num{margin:0;aspect-ratio:2/3;overflow:hidden;background:var(--polvo)}
+.foto-num img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:saturate(.78)}
+.foto-num::before{content:"";position:absolute;inset:0;z-index:1;background:#8FAAC0;mix-blend-mode:soft-light;opacity:.8}
+.foto-num::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(242,247,250,.9) 0%,rgba(242,247,250,.62) 34%,rgba(242,247,250,0) 56%)}
+.num{position:absolute;z-index:2;left:0;right:0;top:6%;display:flex;flex-direction:column;align-items:center;font:500 clamp(60px,17vw,98px)/.88 'Bodoni Moda',serif;color:var(--azul);font-variant-numeric:lining-nums}
+.num-dia{position:absolute;z-index:2;left:0;right:0;top:calc(6% + 3 * .88 * clamp(60px,17vw,98px) + 10px);text-align:center;font:400 clamp(26px,6vw,34px)/1 'Pinyon Script',cursive;color:var(--hondo)}
+.matasellos{position:absolute;z-index:3;right:16px;top:16px;width:92px;height:92px;border-radius:50%;border:1.5px solid var(--hondo);outline:1px solid var(--hondo);outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);color:var(--hondo);text-align:center;opacity:.85}
+.matasellos span{font:400 7.5px/1.35 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;max-width:64px}
+.matasellos b{font:500 13px/1 'Bodoni Moda',serif;margin-top:3px}
+.pase{margin:clamp(20px,3vw,32px) auto 0;max-width:440px;padding:22px 20px;text-align:center}
+.pase span{color:var(--azul)}
+.pase strong{display:block;font:400 clamp(36px,9vw,44px)/1.15 'Pinyon Script',cursive;color:var(--hondo);margin:2px 0}
+/* tarjeta de rayas + carta */
+.par{display:grid;gap:clamp(20px,3vw,32px)}
+.rayas{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;padding:40px 24px;text-align:center;background:repeating-linear-gradient(90deg,var(--polvo) 0 38px,var(--bruma) 38px 76px);color:var(--tinta)}
+.rayas p:not(.s){font:500 15px/1.6 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;max-width:280px}
+.rayas .s{margin-top:10px;font-size:clamp(38px,9vw,48px);color:var(--tinta)}
+.carta{padding:clamp(36px,6vw,52px) clamp(22px,5vw,44px);text-align:center}
+.carta .kick{color:var(--salvia);font-size:11px}
+.frase{font-style:italic;font-size:clamp(20px,3.2vw,23px);line-height:1.5}
+.padres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:16px}
+.padres .kick{color:var(--azul)}
+.padres p:last-child{margin-top:6px;font-size:18px;line-height:1.35}
+.firma{margin-top:22px;font:400 34px/1 'Pinyon Script',cursive;color:var(--azul)}
+/* cuenta regresiva */
+.cuenta{padding:clamp(48px,7vw,64px) clamp(30px,5vw,48px);text-align:center}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 26px}
+.cd div{display:flex;flex-direction:column;align-items:center}
+.cd div+div{border-left:1px solid rgba(255,255,255,.85)}
+.cd span{font:500 clamp(34px,8vw,54px)/1.1 'Bodoni Moda',serif;color:var(--tinta);font-variant-numeric:tabular-nums}
+.cd small{font:400 11px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+/* postales de cada lugar (el reverso) */
+.postales{display:grid;gap:clamp(20px,3vw,32px)}
+.dorso{display:grid;gap:16px;padding:clamp(28px,4vw,38px) clamp(22px,4vw,34px)}
+.sello{position:absolute;right:20px;top:22px;width:62px;height:74px;display:grid;place-items:center;background:var(--bruma);border:1px solid var(--azul);outline:1.5px dashed var(--polvo);outline-offset:3px;color:var(--azul);transform:rotate(3deg)}
+.sello svg{width:34px;height:34px}
+.dorso .kick{color:var(--azul)}
+.dorso .hora{margin-top:6px;font:500 clamp(46px,9vw,56px)/1 'Bodoni Moda',serif;color:var(--azul)}
+.dorso .hora small{font:400 .36em 'Jost',sans-serif;letter-spacing:.14em;margin-left:6px;text-transform:uppercase}
+.dorso .nom{margin-top:10px;font-size:22px;line-height:1.25;padding-right:76px}
+.renglones p{padding:7px 0 5px;border-bottom:1px solid var(--piedra);font-size:17px;color:var(--gris)}
+.renglones .kick{border:0;padding:0 0 2px;font-size:11px;color:var(--gris)}
+.dorso .btn{justify-self:start;margin-top:4px}
+/* galería en impresiones */
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:0 4px}
+.fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;padding:8px 8px 28px;box-shadow:0 14px 30px rgba(18,31,42,.34);transform:rotate(-2deg)}
+.fotos img:nth-child(even){transform:rotate(2deg);margin-top:20px}
+/* itinerario */
+.itin-card{padding:clamp(36px,6vw,52px) clamp(22px,5vw,44px)}
+.itin-card .s{text-align:center}
+.itin{margin-top:14px}
+.it-row{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--piedra)}
+.it-row:last-child{border-bottom:0}
+.it-h{font:500 20px/1.2 'Bodoni Moda',serif;color:var(--azul);white-space:nowrap}
+.it-t{font-size:20px}
+/* otros detalles */
+.detalles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dato{padding:22px 14px;text-align:center}
+.dato b{display:block;font:400 11.5px/1.5 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.dato span{display:block;margin-top:6px;font-style:italic;font-size:20px;line-height:1.3}
+/* regalos */
+.regalo{padding:clamp(48px,7vw,64px) clamp(34px,6vw,56px);text-align:center}
+.regalo .kick{color:var(--azul);font-size:11px;margin-top:20px}
+.regalo .it2{font-style:italic;color:var(--gris);margin-top:4px}
+.regalo .btn{margin-top:16px}
+.banco{margin:18px auto 0;max-width:420px;border-top:1px solid var(--piedra);padding-top:14px;text-align:left}
+.banco dl{margin:0;display:grid;gap:8px}
+.banco dl div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.banco dt{font:400 12px/1.8 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.banco dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ej{margin-top:10px;font:400 12px 'Jost',sans-serif;color:var(--gris);text-align:center}
+/* hospedaje */
+.hoteles{display:grid;gap:clamp(18px,3vw,28px)}
+.hotel{padding:26px 22px;text-align:center}
+.hotel h3{margin:0;font:500 24px/1.25 'Cormorant Garamond',serif}
+.hotel p{font:400 14px 'Jost',sans-serif;color:var(--gris);margin-top:6px}
+.hotel .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+/* confirmación */
+.rsvp{padding:clamp(48px,7vw,64px) clamp(34px,6vw,56px)}
+.rsvp h2{margin:0;text-align:center;font:400 clamp(42px,9vw,54px)/1.1 'Pinyon Script',cursive;color:#fff;text-shadow:0 1px 3px rgba(44,63,78,.3)}
+.rsvp .nota{text-align:center;font-style:italic;margin-top:8px}
+.rsvp [data-form]{display:flex;flex-direction:column;gap:20px;margin-top:26px}
+.lbl{display:block;margin-bottom:8px;font:400 11.5px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pase-box{border:1px solid var(--tinta);background:rgba(255,255,255,.35);padding:12px 14px;font:400 16px 'Jost',sans-serif}
+.rs-campo{border:1px solid var(--tinta);background:#fff;color:var(--tinta)}
+.rs-campo:focus{outline:2px solid var(--hondo);outline-offset:2px}
+.err{margin-top:6px;font:400 14px 'Jost',sans-serif;color:#7E2A22}
+.rs-pills button{min-height:48px;border:1px solid var(--tinta);background:transparent;color:var(--tinta)}
+.rs-pills button.on{background:var(--tinta);color:#fff}
+.rs-step button{border:1px solid var(--tinta);background:transparent;color:var(--tinta)}
+.de{font-style:italic}
+.enviar{min-height:52px;border:0;background:var(--hondo);color:#fff;font:500 12.5px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.enviar:hover{background:var(--tinta)}
+.gracias{margin-top:24px;border-top:1px solid #fff;padding-top:26px;text-align:center}
+.gracias .g-t{font:400 52px/1 'Pinyon Script',cursive;color:var(--hondo)}
+.gracias p+p{margin-top:8px;font-style:italic}
+.gracias .btn{margin-top:16px}
+/* cierre: foto con los nombres */
+.cierre{margin:0 auto;max-width:520px;background:var(--crema);color:var(--tinta)}
+.cierre-foto{position:relative;aspect-ratio:2/3;overflow:hidden}
+.cierre-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+.cierre-foto::before{content:"";position:absolute;inset:0;z-index:1;background:#8FAAC0;mix-blend-mode:soft-light;opacity:.8}
+.cierre-foto::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(242,247,250,.9) 0%,rgba(242,247,250,.66) 30%,rgba(242,247,250,0) 50%)}
+.cierre .s{position:absolute;z-index:2;left:0;right:0;top:6%;display:flex;flex-direction:column;align-items:center;line-height:.95;font-size:clamp(54px,14vw,76px);color:var(--azul)}
+.cierre .s em{font:italic 400 .42em/1.4 'Cormorant Garamond',serif}
+.cierre-pie{padding:22px 20px 26px;text-align:center}
+.cierre-pie .fecha{font:500 22px/1 'Bodoni Moda',serif;letter-spacing:.2em;color:var(--azul)}
+.cierre-pie p+p{margin-top:8px;font-style:italic}
+@media (max-width:379px){.padres{grid-template-columns:1fr}.it-row{grid-template-columns:88px minmax(0,1fr)}.std{padding:44px 30px}}
+@media (min-width:560px){.dorso{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:26px}.dorso .izq{display:flex;flex-direction:column;align-items:flex-start;gap:0}.dorso .nom{padding-right:0}.dorso .der{border-left:1px solid var(--piedra);padding:96px 0 0 24px}.dorso .izq .btn{margin-top:auto}}
+@media (min-width:860px){
+  .portada{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .std{aspect-ratio:auto}
+  .par,.postales,.hoteles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .postales{grid-template-columns:1fr}
+  .fotos{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+  .detalles{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+}
+@media (min-width:1000px){.postales{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div id="sobre" class="sobre">
+  <div class="sobre-in">
+    <p class="sobre-para" data-si-pase hidden>Invitación para<b data-pase-nombre></b></p>
+    <button type="button" class="env" data-abrir aria-label="Abrir la invitación">
+      <span class="env-back"></span>
+      <span class="env-card"><span class="env-card-t">Valeria &amp; Diego</span><span class="env-card-d">24 · 04 · 27</span></span>
+      <span class="env-front"></span><span class="env-flap"></span><span class="env-seal">V&amp;D</span>
+    </button>
+    <p class="sobre-tip">Toca el sobre para abrir</p>
+  </div>
+</div>
+
+<header class="sec primera">
+  <div class="wrap ancho portada">
+    <div class="card polvo doble std">
+      <p class="kick">Nos casamos</p>
+      <h1><span>Valeria</span><em>&amp;</em><span>Diego</span></h1>
+      <p class="kick">Sábado 24 de abril de 2027</p>
+      <p class="lugar">Aguascalientes, Ags.</p>
+    </div>
+    <figure class="card foto-num">
+      <img src="fotos/f5.jpg" alt="Valeria y Diego sentados en el pasto con su perrito">
+      <p class="num" aria-label="24 de abril de 2027"><span>24</span><span>04</span><span>27</span></p>
+      <div class="matasellos" aria-hidden="true"><span>Aguascalientes, Ags.</span><b>24·04·27</b></div>
+    </figure>
+  </div>
+  <div class="card crema pase" data-si-pase hidden><p class="kick">Esta invitación es para</p><strong data-pase-nombre></strong><p class="kick" data-pase-lugares></p></div>
+</header>
+
+<section class="sec">
+  <div class="wrap ancho par">
+    <div class="card rayas">
+      <p>No podemos esperar para celebrar contigo</p>
+      <p class="s">Valeria &amp; Diego</p>
+    </div>
+    <div class="card crema carta">
+      <p class="frase">«Cuando te das cuenta de que quieres pasar el resto de tu vida con alguien, deseas que el resto de tu vida empiece lo antes posible.»</p>
+      <svg class="rama" aria-hidden="true" viewBox="0 0 60 16" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M2 8h56M14 8c3-4 7-5 10-5M14 8c3 4 7 5 10 5M30 8c3-4 7-5 10-5M30 8c3 4 7 5 10 5M46 8c2-3 5-4 8-4M46 8c2 3 5 4 8 4"/></svg>
+      <p class="kick">Con la bendición de nuestros padres</p>
+      <div class="padres">
+        <div><p class="kick">Papás de la novia</p><p>Roberto Ruiz Salas<br>Mónica Medina Torres</p></div>
+        <div><p class="kick">Papás del novio</p><p>Arturo Herrera Gómez<br>Patricia Luna Ríos</p></div>
+      </div>
+      <p class="firma">Valeria &amp; Diego</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="card polvo doble cuenta">
+      <p class="s blanca">Faltan</p>
+      <div class="cd" role="timer" aria-label="Tiempo para la boda">
+        <div><span data-cd="d">100</span><small>Días</small></div>
+        <div><span data-cd="h">00</span><small>Horas</small></div>
+        <div><span data-cd="m">00</span><small>Min</small></div>
+        <div><span data-cd="s">00</span><small>Seg</small></div>
+      </div>
+      <a class="btn" data-cal href="https://calendar.google.com/">Agregar al calendario</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec aire">
+  <div class="wrap ancho">
+    <h2 class="tit">¿Dónde y cuándo?</h2>
+    <div class="postales">
+      <article class="card crema dorso">
+        <div class="sello"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M10 4h4M6 21V11l6-5 6 5v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg></div>
+        <div class="izq">
+          <p class="kick">Misa</p>
+          <p class="hora">4:00<small>pm</small></p>
+          <p class="nom">Parroquia de San Antonio</p>
+        </div>
+        <div class="der renglones">
+          <p class="kick">Dirección</p>
+          <p>C. Miguel Hidalgo y Costilla 325</p>
+          <p>Centro, 47400</p>
+          <p>Aguascalientes, Ags.</p>
+        </div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Templo+de+San+Antonio+Aguascalientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Ver ubicación</a>
+      </article>
+      <article class="card crema dorso">
+        <div class="sello"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4l-.4 5a1.6 1.6 0 0 1-3.2 0L6 3zM8 10v8M6 18h4M14 3h4l-.4 5a1.6 1.6 0 0 1-3.2 0L14 3zM16 10v8M14 18h4"/></svg></div>
+        <div class="izq">
+          <p class="kick">Recepción</p>
+          <p class="hora">6:40<small>pm</small></p>
+          <p class="nom">Hacienda Los Arcos</p>
+        </div>
+        <div class="der renglones">
+          <p class="kick">Detalles</p>
+          <p>Cóctel de bienvenida</p>
+          <p>Aguascalientes, Ags.</p>
+        </div>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Aguascalientes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Ver ubicación</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec aire">
+  <div class="wrap ancho">
+    <h2 class="tit">Galería</h2>
+    <div class="fotos">
+      <img src="fotos/f1.jpg" alt="Valeria y Diego sentados bajo un árbol" loading="lazy">
+      <img src="fotos/f2.jpg" alt="Valeria y Diego abrazados en el patio de la hacienda" loading="lazy">
+      <img src="fotos/f3.jpg" alt="Valeria y Diego bajo un arco de piedra" loading="lazy">
+      <img src="fotos/f4.jpg" alt="Valeria y Diego frente a un muro de piedra" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec aire">
+  <div class="wrap">
+    <div class="card crema itin-card">
+      <h2 class="s">Itinerario</h2>
+      <p class="kick centro" style="color:var(--gris)">Sábado 24 de abril de 2027</p>
+      <div class="itin" data-itinerario="lista"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap ancho">
+    <div class="detalles">
+      <div class="card polvo dato"><b>Vestimenta</b><span>Formal</span></div>
+      <div class="card polvo dato"><b>Colores a evitar</b><span>Blanco e ivory</span></div>
+      <div class="card polvo dato"><b>Solo adultos</b><span>Celebración solo para adultos</span></div>
+      <div class="card polvo dato"><b>Confirmación</b><span>Antes del 12 de marzo de 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec aire">
+  <div class="wrap">
+    <div class="card crema doble az regalo">
+      <h2 class="s">Sugerencia de regalos</h2>
+      <p style="margin-top:12px">Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, te dejamos las siguientes opciones:</p>
+      <p class="kick">Lluvia de sobres</p>
+      <p class="it2">Tendremos lluvia de sobres en la recepción.</p>
+      <p class="kick">Transferencia</p>
+      <p class="it2">Puedes enviar tu regalo por transferencia a la cuenta:</p>
+      <button type="button" class="btn" data-banco aria-expanded="false" aria-controls="banco">Ver datos bancarios</button>
+      <div id="banco" class="banco" hidden>
+        <dl>
+          <div><dt>Banco</dt><dd>BBVA</dd></div>
+          <div><dt>Titular</dt><dd>Valeria Ruiz Medina</dd></div>
+          <div><dt>CLABE</dt><dd>0123 4567 8901 2345 67</dd></div>
+        </dl>
+        <p class="ej">Datos de ejemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec aire">
+  <div class="wrap ancho">
+    <h2 class="tit">Hospedaje</h2>
+    <div class="hoteles">
+      <div class="card crema hotel"><h3>Hotel Boutique Casa Real</h3><p>+52 449 000 0000</p><div class="acc"><a class="btn" href="#">Llamar</a></div></div>
+      <div class="card crema hotel"><h3>Hotel Plaza Centro</h3><p>+52 449 000 0001</p><div class="acc"><a class="btn" href="#">Llamar</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec aire" id="confirmar">
+  <div class="wrap">
+    <div class="card polvo doble">
+    <form id="rsvp" class="rsvp" novalidate>
+      <h2>Confirma tu asistencia</h2>
+      <p class="nota">Fecha límite: 12 de marzo de 2027 · Evento solo para adultos</p>
+      <div data-form>
+        <div data-si-pase hidden><span class="lbl">Pase</span><p class="pase-box"><strong data-pase-nombre></strong> · <span data-pase-lugares></span></p></div>
+        <div data-sin-pase><label class="lbl" for="rs-nombre">Tu nombre</label><input id="rs-nombre" class="rs-campo" autocomplete="name"><p class="err" data-error hidden>Escribe tu nombre para confirmar.</p></div>
+        <div><span class="lbl">¿Nos acompañan?</span><div class="rs-pills"><button type="button" data-asiste="si">Sí, ahí estaremos</button><button type="button" data-asiste="no">No podremos</button></div></div>
+        <div data-cuantos><span class="lbl">¿Cuántos asistirán?</span><div class="rs-step"><button type="button" data-menos aria-label="Quitar un lugar">–</button><span class="rs-num" data-lugares>1</span><button type="button" data-mas aria-label="Agregar un lugar">+</button><span class="de">de <span data-max>4 lugares</span></span></div></div>
+        <button type="submit" class="enviar">Confirmar asistencia</button>
+        <p class="aviso-rsvp">Tu nombre y tu respuesta solo se usan para que los novios sepan quién asiste y cuántos lugares ocupan. Responsable: teinvitoalaboda.de. <a href="../../aviso-de-privacidad/" target="_blank" rel="noopener">Aviso de privacidad</a></p>
+      </div>
+      <div class="gracias" data-gracias hidden><p class="g-t">¡Gracias!</p><p data-gracias-txt></p><button type="button" class="btn lin" data-cambiar>Cambiar respuesta</button></div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec ultima">
+  <div class="wrap">
+    <figure class="card cierre" style="margin-block:0">
+      <div class="cierre-foto">
+        <img src="fotos/f2.jpg" alt="Valeria y Diego abrazados bajo un árbol en la hacienda" loading="lazy">
+        <p class="s"><span>Valeria</span><em>&amp;</em><span>Diego</span></p>
+      </div>
+      <figcaption class="cierre-pie"><p class="fecha">24 · 04 · 27</p><p>Gracias por ser parte de nuestra historia</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<button class="musica" type="button" hidden aria-pressed="false" aria-label="Poner música"><svg class="on" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><svg class="off" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg></button>
+<script>
+/* Invitación Valeria & Diego: lógica compartida (sobre, música, cuenta regresiva, pase y confirmación) */
+{
+  const PASES = [["Familia Hernández", 4], ["Familia López", 3], ["Familia García", 5], ["Familia Martínez", 2], ["Familia Rodríguez", 4], ["Familia Pérez", 3], ["Familia Sánchez", 2], ["Familia Ramírez", 4], ["Familia Torres", 3], ["Familia Flores", 5], ["Familia Rivera", 2], ["Familia Gómez", 4], ["Familia Díaz", 3], ["Familia Cruz", 2], ["Familia Morales", 4], ["Familia Reyes", 3], ["Familia Ortiz", 2], ["Familia Gutiérrez", 5], ["Familia Chávez", 3], ["Familia Ramos", 2], ["Familia Romero", 4], ["Lupita", 1], ["Familia Vargas", 3], ["Familia Castillo", 4], ["Familia Jiménez", 2], ["Familia Moreno", 3], ["Familia Álvarez", 4], ["Familia Mendoza", 2], ["Familia Aguilar", 3], ["Familia Ruiz", 5], ["Familia Herrera", 2], ["Familia Medina", 4], ["Familia Castro", 3], ["Familia Vázquez", 2], ["Familia Navarro", 4], ["Familia Salazar", 3], ["Familia Ortega", 2], ["Familia Delgado", 4], ["Familia Silva", 3], ["Familia Guerrero", 2]];
+  const FECHA = new Date('2027-04-24T16:00:00-06:00');
+  const CAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20Valeria%20%26%20Diego&dates=20270424T220000Z%2F20270425T073000Z&details=Misa%204%3A00%20pm%20en%20la%20Parroquia%20de%20San%20Antonio.%20Recepci%C3%B3n%20en%20Hacienda%20Los%20Arcos.&location=Aguascalientes%2C%20Ags.';
+  const ITIN = [
+    ['4:00 pm', 'Misa', 'iglesia'], ['5:20 pm', 'Callejoneada', 'tambor'], ['6:20 pm', 'Ida al salón', 'auto'], ['6:40 pm', 'Cóctel de bienvenida', 'copas'],
+    ['7:30 pm', 'Entrada', 'anillos'], ['8:00 pm', 'Cena', 'cena'], ['9:15 pm', 'Vals y comienza el baile', 'musica'], ['1:30 am', 'Termina la fiesta', 'luna']
+  ];
+  const ICON = {
+    iglesia: 'M12 2v4M10 4h4M6 21V11l6-5 6 5v10M3 21h18M10 21v-4a2 2 0 0 1 4 0v4',
+    tambor: 'M5 9v7.5c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V9M5.5 11.5l13 5M18.5 11.5l-13 5M15.5 4.5l4-2.5M8.5 4.5l-4-2.5M5 9a7 2.6 0 1 0 14 0a7 2.6 0 1 0-14 0',
+    auto: 'M3 16v-3.5L5.2 8h13.6L21 12.5V16M2.5 16h19M5.5 12.2h13M5.2 17.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0M15.2 17.6a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0',
+    copas: 'M6 3h4l-.4 5a1.6 1.6 0 0 1-3.2 0L6 3zM8 10v8M6 18h4M14 3h4l-.4 5a1.6 1.6 0 0 1-3.2 0L14 3zM16 10v8M14 18h4',
+    anillos: 'M3.7 14.5a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0-10.6 0M9.7 14.5a5.3 5.3 0 1 0 10.6 0a5.3 5.3 0 1 0-10.6 0M10.2 6.2l1-2h1.6l1 2-1.8 2z',
+    cena: 'M7 13a6 6 0 1 0 12 0a6 6 0 1 0-12 0M9.6 13a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M3.5 4v4.5a1.3 1.3 0 0 0 2.6 0V4M4.8 4v16M21.5 4c-1.4 1-1.9 3-1.9 6h1.9v10',
+    musica: 'M9 18V6l10-2v12M4 18a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M14 16a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
+    luna: 'M17 15.5A7 7 0 0 1 9.5 6a7 7 0 1 0 7.5 9.5z'
+  };
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lug = n => n + (n === 1 ? ' lugar' : ' lugares');
+  const pad = n => String(n).padStart(2, '0');
+
+  /* Itinerario: data-itinerario="iconos" o "lista" */
+  $$('[data-itinerario]').forEach(el => {
+    const modo = el.dataset.itinerario;
+    el.innerHTML = ITIN.map(([h, t, i]) => modo === 'lista'
+      ? `<div class="it-row"><span class="it-h">${h}</span><span class="it-t">${t}</span></div>`
+      : `<div class="it"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[i]}"/></svg><span class="it-h">${h}</span><span class="it-t">${t}</span></div>`).join('');
+  });
+
+  /* Cuenta regresiva */
+  const tick = () => {
+    const ms = Math.max(0, FECHA - Date.now());
+    const v = { d: Math.floor(ms / 864e5), h: pad(Math.floor(ms / 36e5) % 24), m: pad(Math.floor(ms / 6e4) % 60), s: pad(Math.floor(ms / 1e3) % 60) };
+    $$('[data-cd]').forEach(e => { e.textContent = v[e.dataset.cd]; });
+  };
+  tick();
+  const reloj = setInterval(tick, 1000);
+
+  /* Calendario */
+  $$('[data-cal]').forEach(a => { a.href = CAL; a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* Datos bancarios */
+  $$('[data-banco]').forEach(b => b.addEventListener('click', () => {
+    const p = document.getElementById('banco');
+    if (!p) return;
+    p.hidden = !p.hidden;
+    b.setAttribute('aria-expanded', String(!p.hidden));
+    b.textContent = p.hidden ? 'Ver datos bancarios' : 'Ocultar datos bancarios';
+  }));
+
+  /* Pase personal: #pase-12 */
+  const pase = () => {
+    const m = location.hash.match(/^#pase-(\d{1,3})$/);
+    const p = m && PASES[Number(m[1]) - 1];
+    return p ? { n: Number(m[1]), nombre: p[0], lugares: p[1] } : null;
+  };
+
+  /* Música: pieza original de piano, grabada con el piano Upright Piano KW de FreePats (CC0) */
+  const musica = (() => {
+    let a = null, on = false, fade = null, aviso = () => { };
+    const rampa = (to, ms, fin) => {
+      clearInterval(fade);
+      const from = a.volume, t0 = performance.now();
+      fade = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        try { a.volume = from + (to - from) * k; } catch (e) { }
+        if (k === 1) { clearInterval(fade); fin && fin(); }
+      }, 50);
+    };
+    const play = () => {
+      try {
+        if (!a) { a = new Audio('musica/piano.mp3'); a.loop = true; a.volume = 0; }
+        on = true;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => { on = false; aviso(); });
+        rampa(0.75, 3000);
+      } catch (e) { on = false; }
+      return on;
+    };
+    const stop = () => { on = false; if (a) rampa(0, 600, () => a.pause()); };
+    return { play, stop, get on() { return on; }, set alCambiar(f) { aviso = f; } };
+  })();
+
+  const btnMusica = $('.musica');
+  const pintaMusica = () => {
+    if (!btnMusica) return;
+    btnMusica.setAttribute('aria-pressed', String(musica.on));
+    btnMusica.setAttribute('aria-label', musica.on ? 'Pausar música' : 'Poner música');
+    btnMusica.classList.toggle('sonando', musica.on);
+  };
+  musica.alCambiar = pintaMusica;
+  btnMusica && btnMusica.addEventListener('click', () => { musica.on ? musica.stop() : musica.play(); pintaMusica(); });
+
+  /* Sobre de bienvenida */
+  const sobre = document.getElementById('sobre');
+  const lento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (sobre) {
+    document.documentElement.classList.add('con-sobre');
+    const abrir = () => {
+      if (sobre.classList.contains('abierto')) return;
+      sobre.classList.add('abierto');
+      musica.play(); pintaMusica();
+      setTimeout(() => {
+        sobre.classList.add('fuera');
+        document.documentElement.classList.remove('con-sobre');
+        if (btnMusica) btnMusica.hidden = false;
+      }, lento ? 1500 : 60);
+      setTimeout(() => { sobre.hidden = true; }, lento ? 2300 : 700);
+    };
+    $$('[data-abrir]', sobre).forEach(b => b.addEventListener('click', abrir));
+  } else if (btnMusica) btnMusica.hidden = false;
+
+  /* Confirmación de asistencia (demostración: la respuesta se queda en esta pantalla) */
+  const st = { va: true, lugares: 1, enviado: false, nombre: '' };
+  const pintaPase = () => {
+    const p = pase();
+    $$('[data-pase-nombre]').forEach(e => { e.textContent = p ? p.nombre : ''; });
+    $$('[data-pase-lugares]').forEach(e => { e.textContent = p ? lug(p.lugares) : ''; });
+    $$('[data-si-pase]').forEach(e => { e.hidden = !p; });
+    $$('[data-sin-pase]').forEach(e => { e.hidden = !!p; });
+    return p;
+  };
+  const form = document.getElementById('rsvp');
+  const pinta = () => {
+    const p = pintaPase();
+    if (!form) return;
+    const max = p ? p.lugares : 4;
+    st.lugares = Math.min(Math.max(1, st.lugares), max);
+    $('[data-lugares]', form).textContent = st.lugares;
+    $('[data-max]', form).textContent = lug(max).replace(/^\d+ /, max + ' ');
+    $('[data-menos]', form).disabled = st.lugares <= 1;
+    $('[data-mas]', form).disabled = st.lugares >= max;
+    $$('[data-asiste]', form).forEach(b => { const a = (b.dataset.asiste === 'si') === st.va; b.classList.toggle('on', a); b.setAttribute('aria-pressed', String(a)); });
+    $('[data-cuantos]', form).hidden = !st.va;
+    $('[data-form]', form).hidden = st.enviado;
+    $('[data-gracias]', form).hidden = !st.enviado;
+    if (st.enviado) {
+      const quien = p ? '' : (st.nombre ? st.nombre + ', ' : '');
+      $('[data-gracias-txt]', form).textContent = st.va
+        ? (p ? `Confirmaron ${st.lugares} de ${lug(p.lugares)}. ¡Los esperamos!` : `${quien}confirmaste ${lug(st.lugares)}. ¡Te esperamos!`)
+        : `Gracias por avisarnos${p ? '' : (st.nombre ? ', ' + st.nombre : '')}. Los vamos a extrañar.`;
+    }
+  };
+  const reinicia = () => { const p = pase(); st.lugares = p ? p.lugares : 1; st.enviado = false; st.va = true; pinta(); };
+  if (form) {
+    $$('[data-asiste]', form).forEach(b => b.addEventListener('click', () => { st.va = b.dataset.asiste === 'si'; pinta(); }));
+    $('[data-menos]', form).addEventListener('click', () => { st.lugares--; pinta(); });
+    $('[data-mas]', form).addEventListener('click', () => { st.lugares++; pinta(); });
+    $('[data-cambiar]', form).addEventListener('click', () => { st.enviado = false; pinta(); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const campo = document.getElementById('rs-nombre');
+      const err = $('[data-error]', form);
+      if (!pase()) {
+        st.nombre = (campo && campo.value.trim()) || '';
+        if (!st.nombre) { if (err) err.hidden = false; campo && campo.focus(); return; }
+      }
+      if (err) err.hidden = true;
+      st.enviado = true; pinta();
+    });
+  }
+  window.addEventListener('hashchange', reinicia);
+  reinicia();
+}
+</script>
+
+</body></html>
