@@ -83,7 +83,7 @@
       <div class="after"><a class="btn btn-g" href="https://wa.me/524493652211?text=Hola%2C%20quiero%20cotizar%20mi%20invitaci%C3%B3n%20de%20boda.%20Mi%20boda%20es%20el%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Cotiza la tuya</a><p>50% de anticipo para empezar y 50% al entregar. Entrega en 5 días hábiles.</p></div>
     </div>
     <figure class="ej" data-px>
-      <div class="phone live" data-live="ejemplos/celosia/" data-at="confirma"><div class="scr"><img src="img/celosia-confirma.webp" alt="Confirmación de asistencia en una invitación de ejemplo con diseño Celosía" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/celosia/" data-visor="celosia"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
+      <div class="phone live" data-live="ejemplos/celosia/?directo#pase-1" data-at="confirmar"><div class="scr"><img src="img/celosia-confirma.webp" alt="Confirmación de asistencia en una invitación de ejemplo con diseño Celosía" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/celosia/" data-visor="celosia"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
       <figcaption><a href="ejemplos/celosia/" data-visor="celosia">Invitación de ejemplo</a></figcaption>
     </figure>
   </div>
@@ -103,7 +103,7 @@
           <li>Confirmación en línea</li><li>Reporte de invitados</li><li>Pases personalizados</li>
         </ul>
       </div>
-      <div class="phone live" data-live="ejemplos/riviera/" data-at="cuenta"><div class="scr"><img src="img/riviera-cuenta.webp" alt="Cuenta regresiva e itinerario de una invitación de ejemplo" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/riviera/" data-visor="riviera"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
+      <div class="phone live" data-live="ejemplos/riviera/?directo#pase-1" data-at="cuenta"><div class="scr"><img src="img/riviera-cuenta.webp" alt="Cuenta regresiva e itinerario de una invitación de ejemplo" width="640" height="1385" loading="lazy" decoding="async"><a class="live-tap" href="ejemplos/riviera/" data-visor="riviera"><span>Toca para recorrerla</span></a><span class="live-tip" aria-hidden="true">Desliza para recorrerla</span></div></div>
       <p class="rep"><b>Tu reporte de invitados, como prefieras:</b> en una hoja de cálculo o en un panel privado dentro de tu invitación que solo tú y tu pareja pueden abrir. Ahí ven quién confirmó y cuántos lugares ocupa cada quien.</p>
     </div>
   </div>
@@ -114,9 +114,9 @@
     <div class="head"><div><p class="kick">Diseños</p><h2 class="t2" id="t-disenos">Inspírate con <em>estos diseños</em></h2></div>
       <p>Son ejemplos, no plantillas: diseño tu invitación desde cero con tus colores, tus fotos y tu tipo de fiesta.</p></div>
     <div class="styles" data-px>
-      <a class="style" href="ejemplos/riviera/" data-visor="riviera"><div class="phone"><img src="img/riviera.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Riviera</h3><p>Tu foto a pantalla completa, letra caligráfica y franjas azules.</p><span class="tag">Romántica</span><span class="see">Ver ejemplo</span></a>
-      <a class="style" href="ejemplos/postal/" data-visor="postal"><div class="phone"><img src="img/postal.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Postal</h3><p>Tu foto enmarcada como postal, sobre verde bosque.</p><span class="tag">Elegante</span><span class="see">Ver ejemplo</span></a>
-      <a class="style" href="ejemplos/celosia/" data-visor="celosia"><div class="phone"><img src="img/celosia.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Celosía</h3><p>Enrejado de hacienda y marcos dobles en verde salvia.</p><span class="tag">De hacienda</span><span class="see">Ver ejemplo</span></a>
+      <a class="style" href="ejemplos/riviera/" data-visor="riviera"><div class="phone"><img src="img/riviera.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Riviera</h3><p>Tu foto a pantalla completa, letra caligráfica y franjas azul cielo.</p><span class="tag">Romántica</span><span class="see">Ver ejemplo</span></a>
+      <a class="style" href="ejemplos/postal/" data-visor="postal"><div class="phone"><img src="img/postal.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Postal</h3><p>Tarjetas tipo postal con sello y fecha grande, sobre azul pizarra.</p><span class="tag">Elegante</span><span class="see">Ver ejemplo</span></a>
+      <a class="style" href="ejemplos/celosia/" data-visor="celosia"><div class="phone"><img src="img/celosia.webp" alt="" width="640" height="1385" loading="lazy" decoding="async"></div><h3>Celosía</h3><p>Enrejado fino, marcos dobles y letras clásicas en azul polvo.</p><span class="tag">Clásica</span><span class="see">Ver ejemplo</span></a>
     </div>
     <p class="note">¿Tienes otra idea en mente? <em>La diseño desde cero.</em></p>
   </div>
@@ -214,7 +214,7 @@
     cur = slug; tit.textContent = D[slug];
     const f = document.createElement('iframe');
     f.title = 'Invitación de ejemplo, diseño ' + D[slug];
-    f.src = 'ejemplos/' + slug + '/';
+    f.src = 'ejemplos/' + slug + '/#pase-1';
     const viejo = ph.querySelector('iframe'); viejo ? viejo.replaceWith(f) : ph.append(f);
     cta.href = 'https://wa.me/' + v.dataset.wa + '?text=' + encodeURIComponent('Hola, vi el diseño ' + D[slug] + ' en teinvitoalaboda.de y quiero cotizar mi invitación. Mi boda es el ');
   };
